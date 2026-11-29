@@ -1,0 +1,9 @@
+[project]
+name = "customscripts"
+version = "0.1.0"
+description = "Local Flask dashboard for file-based tools"
+requires-python = ">=3.11"
+dependencies = ["Flask>=3.1,<4"]
+
+[tool.uv]
+package = false

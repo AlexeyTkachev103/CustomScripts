@@ -1,0 +1,16 @@
+name: Test dashboard and every tool
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install runtime and conversion tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3-venv ffmpeg imagemagick libheif-plugin-libde265
+          command -v magick && command -v ffmpeg && command -v ffprobe
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -v

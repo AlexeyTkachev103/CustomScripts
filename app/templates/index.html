@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dashboard-token" content="{{ token }}">
+  <title>CustomScripts</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+
+<body>
+  <header>
+    <h1>CustomScripts</h1>
+  </header>
+  <main>
+    <aside>
+      <div class="row">
+        <h2>Scripts</h2><button id="rescan">Rescan</button>
+      </div>
+      <nav id="scripts" aria-label="Available scripts"></nav>
+      <details class="script-guide">
+        <summary>Add a script</summary>
+        <ol>
+          <li>Create <code>scripts/my_tool.py</code>. Use the example in <code>README.md</code>: <code>TOOL</code> lists accepted file types; <code>run(ctx)</code> processes them.</li>
+          <li>Add <code>tests/test_my_tool.py</code> and run <code>uv run python -m unittest discover</code> in the project folder.</li>
+          <li>Click <strong>Rescan</strong>, select your script, then <strong>View source → Approve this version</strong>.</li>
+        </ol>
+      </details>
+    </aside>
+    <section class="work">
+      <div class="row">
+        <h2 id="title">Select a tool</h2><button id="source" disabled>View source</button>
+      </div>
+      <p id="reason"></p>
+      <div class="folders">
+        <section>
+          <h3>Input <code>data/input/</code></h3>
+          <p id="hint"></p>
+          <label id="uploadLabel">Upload files <input id="upload" type="file" multiple></label>
+          <ul id="inputs"></ul>
+        </section>
+        <section>
+          <h3>Output <code>data/output/</code></h3>
+          <p>Click a file to download.</p>
+          <ul id="outputs"></ul>
+        </section>
+      </div>
+      <div class="controls">
+        <div id="options"></div><button id="run" disabled>Run</button>
+      </div>
+      <p id="message" role="alert"></p>
+      <section class="job">
+        <h3>Latest job</h3><progress id="progress" hidden></progress>
+        <div id="status" role="status">Idle</div>
+        <ul id="details"></ul>
+      </section>
+    </section>
+  </main>
+  <dialog id="review">
+    <h2 id="filename"></h2>
+    <pre id="code"></pre>
+    <div class="row"><button id="close">Close</button><button id="approve">Approve this version</button></div>
+  </dialog>
+</body>
+
+</html>

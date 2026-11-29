@@ -62,6 +62,16 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Shared working files (never commit user uploads or results)
+/data/*
+!/data/input/
+!/data/output/
+/data/input/*
+/data/output/*
+!/data/input/.gitkeep
+!/data/output/.gitkeep
+PASS.csv
+
 # Flask stuff:
 instance/
 .webassets-cache
